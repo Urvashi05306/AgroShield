@@ -10,24 +10,30 @@ const authRoutes = require("./routes/authRoutes");
 const marketplaceRoutes = require("./routes/marketplaceRoutes");
 const registrationRoutes = require("./routes/registrationRoutes");
 const dashboardRoutes = require("./routes/dashboardRoutes");
-const botRoutes = require("./routes/botRoutes"); // ✅ Add this line
+const botRoutes = require("./routes/botRoutes");
 const recommendationRoutes = require('./routes/recommendationRoutes');
 const communityRoutes = require('./routes/communityRoutes');
 const schemesRoutes = require('./routes/schemesRoutes');
 const learningRoutes = require('./routes/learningRoutes');
 const irrigationRoutes = require('./routes/irrigationRoutes');
+const accountRoutes = require('./routes/accountRoutes');
+const pestRoutes = require('./routes/pestRoutes'); // Make sure this line is added
+const shopRoutes = require('./routes/shopRoutes'); 
 
 // Use routes
 app.use("/", authRoutes);
 app.use("/", marketplaceRoutes);
 app.use("/", registrationRoutes);
 app.use("/", dashboardRoutes);
-app.use("/api", botRoutes); // ✅ Add this line
+app.use("/api", botRoutes);
 app.use('/api', recommendationRoutes);
 app.use('/api', communityRoutes);
 app.use('/api', schemesRoutes);
 app.use('/api', learningRoutes);
 app.use('/api', irrigationRoutes);
+app.use('/api', accountRoutes);
+app.use('/api', pestRoutes);
+app.use('/api', shopRoutes);
 
 const PORT = 5000;
 

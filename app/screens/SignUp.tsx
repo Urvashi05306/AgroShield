@@ -15,9 +15,40 @@ const API_BASE = "http://localhost:5000";
 
 export default function SignUp() {
   const [email, setEmail] = useState<string>("");
+  const [emailError, setEmailError] = useState<string>("");
+  const [isLoading, setIsLoading] = useState<boolean>(false);
   const router = useRouter();
 
+  // Email validation function
+  const validateEmail = (email: string): boolean => {
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return emailRegex.test(email);
+  };
+
+  const handleEmailChange = (text: string) => {
+    setEmail(text);
+    // Clear error when user starts typing
+    if (emailError) {
+      setEmailError("");
+    }
+  };
+
   const handleSendOtp = async () => {
+    // Basic empty check
+    if (!email.trim()) {
+      setEmailError("Email is required");
+      return;
+    }
+
+    // Email format validation
+    if (!validateEmail(email)) {
+      setEmailError("Please enter a valid email address");
+      return;
+    }
+
+    setIsLoading(true);
+    setEmailError("");
+
     try {
       const res = await fetch(`${API_BASE}/signup-send-otp`, {
         method: "POST",
@@ -33,6 +64,8 @@ export default function SignUp() {
       }
     } catch (err) {
       Alert.alert("Network Error", "Something went wrong!");
+    } finally {
+      setIsLoading(false);
     }
   };
 
@@ -90,39 +123,54 @@ export default function SignUp() {
               </View>
       
               {/* Email input */}
-              <TextInput
-                style={{
-                  width: "85%",
-                  height: 45,
-                  borderRadius: 6,
-                  borderWidth: 1,
-                  borderColor: "#ddd",
-                  paddingHorizontal: 10,
-                  marginTop: 20,
-                  backgroundColor: "#F9F9F9",
-                }}
-                placeholder="Email Id"
-                value={email}
-                onChangeText={setEmail}
-                keyboardType="email-address"
-                autoCapitalize="none"
-              />
+              <View style={{ width: "85%" }}>
+                <TextInput
+                  style={{
+                    width: "100%",
+                    height: 45,
+                    borderRadius: 6,
+                    borderWidth: 1,
+                    borderColor: emailError ? "#ff4444" : "#ddd",
+                    paddingHorizontal: 10,
+                    marginTop: 20,
+                    backgroundColor: "#F9F9F9",
+                  }}
+                  placeholder="Email Id"
+                  value={email}
+                  onChangeText={handleEmailChange}
+                  keyboardType="email-address"
+                  autoCapitalize="none"
+                  editable={!isLoading}
+                />
+                {emailError ? (
+                  <Text style={{ 
+                    color: "#ff4444", 
+                    fontSize: 12, 
+                    marginTop: 5,
+                    marginLeft: 5 
+                  }}>
+                    {emailError}
+                  </Text>
+                ) : null}
+              </View>
       
               {/* Send OTP Button */}
               <TouchableOpacity
                 style={{
                   width: "85%",
                   height: 45,
-                  backgroundColor: "#22c55e",
+                  backgroundColor: isLoading ? "#cccccc" : "#22c55e",
                   borderRadius: 6,
                   justifyContent: "center",
                   alignItems: "center",
                   marginTop: 15,
+                  opacity: isLoading ? 0.7 : 1,
                 }}
                 onPress={handleSendOtp}
+                disabled={isLoading}
               >
-                <Text style={{ color: "#fffff", fontWeight: "bold", fontSize: 16 }}>
-                  Send OTP
+                <Text style={{ color: "black", fontWeight: "bold", fontSize: 16 }}>
+                  {isLoading ? "Sending..." : "Send OTP"}
                 </Text>
               </TouchableOpacity>
       

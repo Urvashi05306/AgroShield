@@ -52,4 +52,44 @@ router.post("/signup", (req, res) => {
   return res.json({ success: true, message: "User registered successfully", user: newUser });
 });
 
+// Add this to your existing auth.js backend routes
+router.post("/logout", (req, res) => {
+  // In a real application, you would:
+  // 1. Blacklist the token
+  // 2. Clear session data
+  // 3. Update user status, etc.
+  
+  const { userId } = req.body; // If you're sending user ID
+  
+  console.log(`User ${userId || 'unknown'} logged out`);
+  
+  return res.json({ 
+    success: true, 
+    message: "Logged out successfully" 
+  });
+});
+
+// If you're using token-based authentication, you might want:
+router.post("/logout", async (req, res) => {
+  try {
+    const { token } = req.body;
+    
+    // Add token to blacklist (if using JWT blacklisting)
+    // await blacklistToken(token);
+    
+    // Or simply clear the session on client side
+    
+    return res.json({ 
+      success: true, 
+      message: "Logged out successfully" 
+    });
+  } catch (error) {
+    console.error("Logout error:", error);
+    return res.status(500).json({ 
+      success: false, 
+      message: "Internal server error during logout" 
+    });
+  }
+});
+
 module.exports = router;

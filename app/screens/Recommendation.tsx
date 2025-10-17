@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { ActivityIndicator, Dimensions, Image, ScrollView, Text, TouchableOpacity, View } from 'react-native';
+import { ActivityIndicator, Alert, Dimensions, Image, Modal, ScrollView, Text, TouchableOpacity, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 // Use your actual backend URL
@@ -17,7 +17,7 @@ interface SensorData {
 interface CropData {
   id: string;
   name: string;
-  image: string; // Change this to string for remote URLs
+  image: string;
   droughtResistance: string;
   waterRequirement: string;
   potentialYield: string;
@@ -38,8 +38,10 @@ export default function RecommendationScreen() {
   const [recommendedCrops, setRecommendedCrops] = useState<CropData[]>([]);
   const [availablePlots, setAvailablePlots] = useState<PlotData[]>([]);
   const [selectedPlot, setSelectedPlot] = useState('plot_1');
+  const [selectedPlotName, setSelectedPlotName] = useState('Plot 1');
   const [loading, setLoading] = useState(true);
   const [analyzing, setAnalyzing] = useState(false);
+  const [plotModalVisible, setPlotModalVisible] = useState(false);
 
   // Fetch initial sensor data and plots
   useEffect(() => {
@@ -47,11 +49,12 @@ export default function RecommendationScreen() {
     fetchAvailablePlots();
   }, []);
 
-  const fetchSensorData = async () => {
+  const fetchSensorData = async (plotId = selectedPlot) => {
     try {
-      const response = await fetch(`${BASE_URL}/api/sensor-data`);
+      const response = await fetch(`${BASE_URL}/api/sensor-data?plotId=${plotId}`);
       const data = await response.json();
       setSensorData(data.sensorReadings);
+      setSelectedPlotName(data.plotName);
     } catch (error) {
       console.error('Error fetching sensor data:', error);
     } finally {
@@ -66,6 +69,25 @@ export default function RecommendationScreen() {
       setAvailablePlots(data.plots);
     } catch (error) {
       console.error('Error fetching plots:', error);
+    }
+  };
+
+  const handlePlotSelection = async (plot: PlotData) => {
+    try {
+      // Update selected plot
+      setSelectedPlot(plot.id);
+      setSelectedPlotName(plot.name);
+      
+      // Fetch sensor data for the selected plot
+      await fetchSensorData(plot.id);
+      
+      // Clear previous recommendations
+      setRecommendedCrops([]);
+      
+      setPlotModalVisible(false);
+    } catch (error) {
+      console.error('Error switching plot:', error);
+      Alert.alert('Error', 'Failed to switch plot');
     }
   };
 
@@ -96,8 +118,10 @@ export default function RecommendationScreen() {
     try {
       const response = await fetch(`${BASE_URL}/api/crop-details/${cropId}`);
       const cropDetails = await response.json();
-      // Navigate to crop details screen or show modal
-      console.log('Crop details:', cropDetails);
+      Alert.alert(
+        cropDetails.name,
+        `${cropDetails.description}\n\nScientific Name: ${cropDetails.detailedInfo.scientificName}\nOptimal Temperature: ${cropDetails.detailedInfo.optimalTemperature}\nGrowth Period: ${cropDetails.detailedInfo.harvestingTime}`
+      );
     } catch (error) {
       console.error('Error fetching crop details:', error);
     }
@@ -120,6 +144,13 @@ export default function RecommendationScreen() {
       </View>
 
       <ScrollView style={{ flex: 1 }}>
+        {/* Current Plot Info */}
+        <View style={{ marginVertical: 12, paddingHorizontal: 16 }}>
+          <Text style={{ fontSize: 14, fontWeight: '500', marginBottom: 8, color: '#666' }}>
+            Current Plot: {selectedPlotName}
+          </Text>
+        </View>
+
         {/* Step 1: Sensor Readings */}
         <View style={{ marginVertical: 12, paddingHorizontal: 16 }}>
           <Text style={{ fontSize: 16, fontWeight: '600', marginBottom: 12, color: '#333' }}>
@@ -138,7 +169,10 @@ export default function RecommendationScreen() {
         </View>
 
         {/* Plot Selection */}
-        <TouchableOpacity style={{ marginTop: 12, backgroundColor: '#F1F1F1', padding: 10, borderRadius: 8, alignItems: 'center', width: 170, marginRight: 10, alignSelf: 'flex-end' }}>
+        <TouchableOpacity 
+          style={{ marginTop: 12, backgroundColor: '#F1F1F1', padding: 10, borderRadius: 8, alignItems: 'center', width: 170, marginRight: 10, alignSelf: 'flex-end' }}
+          onPress={() => setPlotModalVisible(true)}
+        >
           <Text style={{ fontSize: 14, fontWeight: '500', color: '#333', textAlign: 'center' }}>Select Different Plot</Text>
         </TouchableOpacity>
 
@@ -191,6 +225,46 @@ export default function RecommendationScreen() {
           ))}
         </View>
       </ScrollView>
+
+      {/* Plot Selection Modal */}
+      <Modal
+        animationType="slide"
+        transparent={true}
+        visible={plotModalVisible}
+        onRequestClose={() => setPlotModalVisible(false)}
+      >
+        <View style={{ flex: 1, justifyContent: 'flex-end', backgroundColor: 'rgba(0,0,0,0.5)' }}>
+          <View style={{ backgroundColor: 'white', borderTopLeftRadius: 20, borderTopRightRadius: 20, padding: 20, maxHeight: '60%' }}>
+            <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20 }}>
+              <Text style={{ fontSize: 18, fontWeight: '600' }}>Select Plot</Text>
+              <TouchableOpacity onPress={() => setPlotModalVisible(false)}>
+                <Text style={{ fontSize: 20, color: '#666' }}>✕</Text>
+              </TouchableOpacity>
+            </View>
+
+            <ScrollView>
+              {availablePlots.map((plot) => (
+                <TouchableOpacity
+                  key={plot.id}
+                  style={{
+                    backgroundColor: selectedPlot === plot.id ? '#e8f5e8' : '#f8f9fa',
+                    padding: 16,
+                    borderRadius: 12,
+                    marginBottom: 12,
+                    borderWidth: 2,
+                    borderColor: selectedPlot === plot.id ? '#22c55e' : 'transparent'
+                  }}
+                  onPress={() => handlePlotSelection(plot)}
+                >
+                  <Text style={{ fontSize: 16, fontWeight: '600', marginBottom: 4 }}>{plot.name}</Text>
+                  <Text style={{ fontSize: 14, color: '#666', marginBottom: 2 }}>Size: {plot.size}</Text>
+                  <Text style={{ fontSize: 14, color: '#666' }}>Location: {plot.location}</Text>
+                </TouchableOpacity>
+              ))}
+            </ScrollView>
+          </View>
+        </View>
+      </Modal>
     </SafeAreaView>
   );
 }
