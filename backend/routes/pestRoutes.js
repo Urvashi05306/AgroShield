@@ -1,11 +1,7 @@
-// routes/pestRoutes.js
 const express = require("express");
 const router = express.Router();
 
-// POST /api/pest/analyze - Analyze pest/disease from image
 router.post("/pest/analyze", (req, res) => {
-  // In real implementation, you would process the image here
-  // For dummy implementation, return mock analysis
   
   const mockAnalysis = {
     success: true,
@@ -36,13 +32,11 @@ router.post("/pest/analyze", (req, res) => {
     }
   };
 
-  // Simulate processing delay
   setTimeout(() => {
     res.json(mockAnalysis);
   }, 2000);
 });
 
-// GET /api/pest/treatment/:diseaseId - Get detailed treatment
 router.get("/pest/treatment/:diseaseId", (req, res) => {
   const { diseaseId } = req.params;
   
@@ -77,7 +71,6 @@ router.get("/pest/treatment/:diseaseId", (req, res) => {
   res.json(treatment);
 });
 
-// POST /api/pest/similar-cases - Get similar historical cases
 router.post("/pest/similar-cases", (req, res) => {
   const { diseaseName } = req.body;
   
@@ -106,7 +99,6 @@ router.post("/pest/similar-cases", (req, res) => {
   });
 });
 
-// GET /api/pest/common-diseases - Get list of common diseases
 router.get("/pest/common-diseases", (req, res) => {
   const commonDiseases = [
     {

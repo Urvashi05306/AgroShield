@@ -3,7 +3,7 @@ import React from 'react';
 import { ActivityIndicator, Alert, Text, TouchableOpacity, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-const API_BASE = "http://localhost:5000"; // Use the same backend endpoint
+const API_BASE = "http://localhost:5000"; 
 
 export default function Logout() {
   const [isLoading, setIsLoading] = React.useState(false);
@@ -17,23 +17,16 @@ export default function Logout() {
         method: "POST",
         headers: { 
           "Content-Type": "application/json",
-          // Add authorization header if you're using tokens
-          // "Authorization": `Bearer ${yourToken}`
+          
         },
-        // You can send user email or ID if needed
-        // body: JSON.stringify({ userId: "user_id_here" }),
       });
       
       const data = await res.json();
 
       if (data.success) {
-        // Clear any stored tokens or user data here
-        // await AsyncStorage.removeItem('userToken');
-        // await AsyncStorage.removeItem('userData');
         
         Alert.alert("✅ Success", data.message || "Logged out successfully");
         
-        // Navigate to login screen or home screen
         router.replace('/screens/Login');
       } else {
         Alert.alert("❌ Error", data.message || "Failed to log out");
@@ -47,13 +40,11 @@ export default function Logout() {
   };
 
   const handleCancel = () => {
-    // Go back to previous screen
     router.back();
   };
 
   return (
     <SafeAreaView className="flex-1 bg-white">
-      {/* Header with back button */}
       <View className="px-4 py-3 flex-row justify-center items-center border-b border-gray-100">
         <Text 
           className="text-gray-800 text-center"
@@ -63,13 +54,11 @@ export default function Logout() {
         </Text>
       </View>
 
-      {/* Main Content */}
       <View className="px-4 pt-8">
         <Text className="text-lg text-[#2c3e50] font-medium text-center mb-8">
           Are you sure you want to log out?
         </Text>
 
-        {/* Logout Button */}
         <TouchableOpacity 
           className="bg-[#22c55e] rounded-xl py-4 mb-3 flex-row justify-center items-center"
           accessibilityLabel="Yes, Log Out"
@@ -87,7 +76,6 @@ export default function Logout() {
           )}
         </TouchableOpacity>
 
-        {/* Cancel Button */}
         <TouchableOpacity 
           className="bg-[#f1f5f9] rounded-xl py-4"
           accessibilityLabel="Cancel"

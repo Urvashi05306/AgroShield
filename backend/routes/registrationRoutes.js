@@ -2,7 +2,6 @@ const express = require("express");
 const router = express.Router();
 const registrations = require("../data/registrations");
 
-// POST /api/register
 router.post("/api/register", (req, res) => {
   const {
     fullName,
@@ -21,7 +20,6 @@ router.post("/api/register", (req, res) => {
     return res.json({ success: false, message: "Full Name and Email are required" });
   }
 
-  // Check if email already exists
   const exists = registrations.find(r => r.emailId === emailId);
   if (exists) {
     return res.json({ success: false, message: "Email already registered" });
@@ -46,7 +44,6 @@ router.post("/api/register", (req, res) => {
   res.json({ success: true, message: "Registration successful", data: newReg });
 });
 
-// GET /api/registrations
 router.get("/api/registrations", (req, res) => {
   res.json({ success: true, data: registrations });
 });

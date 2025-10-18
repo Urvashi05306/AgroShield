@@ -68,14 +68,12 @@ export default function Schemes() {
 
   return (
     <SafeAreaView className="flex-1 bg-white">
-      {/* Header */}
       <View className="px-4 py-3 flex-row justify-center items-center border-b border-gray-100">
         <Text className="text-gray-800 text-center" style={{ fontSize: 18, fontWeight: '600' }}>
           Government Schemes
         </Text>
       </View>
 
-      {/* Search Bar */}
       <View className="p-4 bg-slate-50">
         <View className="flex-row items-center bg-white rounded-lg px-3 py-2">
           <Search size={20} color="#64748b" />
@@ -89,7 +87,6 @@ export default function Schemes() {
         </View>
       </View>
 
-      {/* Schemes List */}
       <ScrollView className="flex-1">
         <Text className="px-4 py-3 text-base font-medium text-slate-800">
           Browse Schemes

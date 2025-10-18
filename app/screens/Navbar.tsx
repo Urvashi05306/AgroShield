@@ -34,7 +34,7 @@ export default function Navbar() {
         backgroundColor: '#fff',
         borderTopWidth: 1,
         borderTopColor: '#E0E0E0',
-        height: 80, // Fixed minimal height
+        height: 80, 
         paddingBottom: 25,
       }}
     >

@@ -15,7 +15,6 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 const { width } = Dimensions.get('window');
 
-// Replace with your backend IP or localhost if testing
 const API_BASE = "http://localhost:5000";
 
 const Registration: React.FC = () => {
@@ -57,9 +56,7 @@ const Registration: React.FC = () => {
           {
             text: "OK",
             onPress: () => {
-              // Navigate to Dashboard
               router.replace("/screens/Dashboard");
-              // Optional: reset form after submission
               setFormData({
                 fullName: '',
                 emailId: '',
@@ -88,7 +85,6 @@ const Registration: React.FC = () => {
     <SafeAreaView style={{ flex: 1, backgroundColor: '#ffffff', paddingTop: 5 }}>
       <StatusBar barStyle="dark-content" backgroundColor="#ffffff" />
 
-      {/* Header */}
       <View
         style={{
           flexDirection: 'row',
@@ -109,7 +105,6 @@ const Registration: React.FC = () => {
       <ScrollView style={{ flex: 1 }} showsVerticalScrollIndicator={false}>
         <View style={{ paddingHorizontal: 16, paddingVertical: 20, paddingBottom: 40 }}>
 
-          {/* Input Fields */}
           {[
             { label: 'Full Name', key: 'fullName', placeholder: 'Enter your full name', keyboardType: 'default' },
             { label: 'Email ID', key: 'emailId', placeholder: 'Enter your email address', keyboardType: 'email-address' },
@@ -145,7 +140,6 @@ const Registration: React.FC = () => {
             </View>
           ))}
 
-          {/* Multiline Inputs */}
           {[
             { label: 'Crops Cultivated', key: 'cropsCultivated', placeholder: 'Enter crops cultivated' },
             { label: 'Languages Known', key: 'languagesKnown', placeholder: 'Enter languages known' },
@@ -177,7 +171,6 @@ const Registration: React.FC = () => {
             </View>
           ))}
 
-          {/* Submit Button */}
           <TouchableOpacity
             style={{
               backgroundColor: '#22c55e',

@@ -9,7 +9,7 @@ interface Message {
   timestamp?: string;
 }
 
-// API base URL - adjust this to match your backend
+
 const API_BASE = "http://localhost:5000";
 
 export default function BotScreen() {
@@ -23,15 +23,15 @@ export default function BotScreen() {
   const [inputText, setInputText] = useState<string>('');
   const [suggestedQuestions, setSuggestedQuestions] = useState<string[]>([]);
   const [loading, setLoading] = useState<boolean>(false);
-  const [showSuggestions, setShowSuggestions] = useState<boolean>(true); // New state to control visibility
+  const [showSuggestions, setShowSuggestions] = useState<boolean>(true); 
   const scrollViewRef = useRef<ScrollView>(null);
 
-  // Fetch suggested questions when component mounts
+
   useEffect(() => {
     fetchSuggestedQuestions();
   }, []);
 
-  // Auto-scroll to bottom when new messages arrive
+
   useEffect(() => {
     scrollToBottom();
   }, [messages]);
@@ -42,23 +42,23 @@ export default function BotScreen() {
     }, 100);
   };
 
-  // Improved fetch function with better error handling
+
   const fetchSuggestedQuestions = async () => {
     try {
       console.log('Fetching suggestions from:', `${API_BASE}/api/bot/suggestions`);
       
       const response = await fetch(`${API_BASE}/api/bot/suggestions`);
       
-      // Check if response is OK
+
       if (!response.ok) {
         throw new Error(`HTTP error! status: ${response.status}`);
       }
       
-      // Get response as text first to see what we're getting
+
       const responseText = await response.text();
       console.log('Raw response:', responseText);
       
-      // Try to parse as JSON
+
       let data;
       try {
         data = JSON.parse(responseText);
@@ -73,16 +73,16 @@ export default function BotScreen() {
         throw new Error('API returned unsuccessful response');
       }
     } catch (error) {
-      // Properly handle the unknown error type
+
       const errorMessage = error instanceof Error ? error.message : 'Unknown error occurred';
       console.error("Error fetching suggestions:", error);
-      // Show alert with detailed error
+
       Alert.alert(
         "Connection Error",
         `Could not connect to bot API: ${errorMessage}\n\nMake sure:\n1. Backend server is running\n2. Bot routes are added\n3. Correct IP address is used`,
         [{ text: "OK" }]
       );
-      // Fallback suggestions
+
       setSuggestedQuestions([
         "What crop should I plant now?",
         "My soil moisture is low, what should I do?",
@@ -91,7 +91,7 @@ export default function BotScreen() {
     }
   };
 
-  // Improved send message function
+
   const sendMessageToBot = async (userMessage: string): Promise<string> => {
     try {
       console.log('Sending message to bot:', userMessage);
@@ -104,12 +104,12 @@ export default function BotScreen() {
         body: JSON.stringify({ message: userMessage }),
       });
 
-      // Check if response is OK
+
       if (!response.ok) {
         throw new Error(`HTTP error! status: ${response.status}`);
       }
 
-      // Get response as text first
+
       const responseText = await response.text();
       console.log('Bot response raw:', responseText);
       
@@ -127,7 +127,7 @@ export default function BotScreen() {
         return "I'm sorry, I encountered an error. Please try again.";
       }
     } catch (error) {
-      // Properly handle the unknown error type
+
       const errorMessage = error instanceof Error ? error.message : 'Unknown error occurred';
       console.error("Error sending message to bot:", error);
       return "I'm having trouble connecting to the server right now. Please check if the backend is running.";
@@ -138,21 +138,21 @@ export default function BotScreen() {
     if (inputText.trim()) {
       const userMessage = inputText.trim();
       
-      // Add user message to chat
+
       setMessages(prev => [...prev, { text: userMessage, isBot: false }]);
       setInputText('');
       setLoading(true);
-      setShowSuggestions(false); // Hide suggestions when user sends first message
+      setShowSuggestions(false); 
       Keyboard.dismiss();
 
       try {
-        // Get bot response from API
+
         const botResponse = await sendMessageToBot(userMessage);
         
-        // Add bot response to chat
+
         setMessages(prev => [...prev, { text: botResponse, isBot: true }]);
       } catch (error) {
-        // Properly handle the unknown error type
+
         const errorMessage = error instanceof Error ? error.message : 'Unknown error occurred';
         console.error("Error in handleSend:", error);
         setMessages(prev => [...prev, { 
@@ -166,19 +166,18 @@ export default function BotScreen() {
   };
 
   const handleSuggestedQuestion = async (question: string) => {
-    // Add user question to chat
+    
     setMessages(prev => [...prev, { text: question, isBot: false }]);
     setLoading(true);
-    setShowSuggestions(false); // Hide suggestions when user selects a suggested question
+    setShowSuggestions(false);
 
     try {
-      // Get bot response from API
+      
       const botResponse = await sendMessageToBot(question);
       
-      // Add bot response to chat
       setMessages(prev => [...prev, { text: botResponse, isBot: true }]);
     } catch (error) {
-      // Properly handle the unknown error type
+      
       const errorMessage = error instanceof Error ? error.message : 'Unknown error occurred';
       console.error("Error in handleSuggestedQuestion:", error);
       setMessages(prev => [...prev, { 
@@ -192,7 +191,7 @@ export default function BotScreen() {
 
   return (
     <SafeAreaView className="flex-1 bg-white">
-      {/* Header */}
+      
       <View className="px-4 py-3 flex-row justify-center items-center border-b border-gray-100">
         <Text 
           className="text-gray-800 text-center"
@@ -207,7 +206,7 @@ export default function BotScreen() {
         style={{ flex: 1 }}
         keyboardVerticalOffset={Platform.OS === 'ios' ? 90 : 0}
       >
-        {/* Chat Messages */}
+        
         <ScrollView 
           ref={scrollViewRef}
           style={{ flex: 1, paddingHorizontal: 16, paddingTop: 16 }}
@@ -268,7 +267,7 @@ export default function BotScreen() {
             </View>
           ))}
           
-          {/* Loading indicator when bot is typing */}
+          
           {loading && (
             <View style={{ flexDirection: 'row', alignItems: 'flex-start', marginBottom: 20 }}>
               <View
@@ -298,7 +297,7 @@ export default function BotScreen() {
           )}
         </ScrollView>
 
-        {/* Suggested Questions - Only show if showSuggestions is true */}
+        
         {showSuggestions && suggestedQuestions.length > 0 && (
           <View style={{ marginBottom: 16, paddingHorizontal: 16 }}>
             {suggestedQuestions.map((question, index) => (
@@ -320,7 +319,7 @@ export default function BotScreen() {
           </View>
         )}
 
-        {/* Input Area */}
+        
         <View
           style={{
             flexDirection: 'row',

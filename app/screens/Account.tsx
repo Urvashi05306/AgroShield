@@ -1,4 +1,4 @@
-import { Bell, ChevronRight, Clock, CreditCard, Lock, User } from 'lucide-react-native';
+import { Bell, ChevronRight, Clock, CreditCard, User } from 'lucide-react-native';
 import React, { useEffect, useState } from 'react';
 import {
   ActivityIndicator,
@@ -47,7 +47,7 @@ export default function AccountScreen() {
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
 
-  // Fetch all account data
+  
   const fetchAccountData = async () => {
     try {
       setLoading(true);
@@ -82,10 +82,10 @@ export default function AccountScreen() {
 
   const handleEditProfile = async () => {
     try {
-      // Navigate to edit profile screen in real app
+  
       Alert.alert('Edit Profile', 'This will open edit profile screen');
       
-      // Example update
+  
       const response = await fetch(`${BASE_URL}/api/account/update-profile`, {
         method: 'POST',
         headers: {
@@ -107,31 +107,7 @@ export default function AccountScreen() {
     }
   };
 
-  const handleChangePassword = async () => {
-    try {
-      Alert.alert('Change Password', 'This will open change password screen');
-      
-      const response = await fetch(`${BASE_URL}/api/account/change-password`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          currentPassword: 'currentpass',
-          newPassword: 'newpass123'
-        })
-      });
-      
-      const data = await response.json();
-      if (data.success) {
-        Alert.alert('Success', data.message);
-      } else {
-        Alert.alert('Error', data.error);
-      }
-    } catch (error) {
-      console.error('Error changing password:', error);
-    }
-  };
+  
 
   const handleNotifications = async () => {
     try {
@@ -181,7 +157,7 @@ export default function AccountScreen() {
 
   return (
     <SafeAreaView className="flex-1 bg-gray-50">
-      {/* Header */}
+  
       <View className="px-4 py-3 flex-row justify-center items-center border-b border-gray-100">
         <Text 
           className="text-gray-800 text-center"
@@ -202,7 +178,7 @@ export default function AccountScreen() {
           />
         }
       >
-        {/* Profile Section */}
+  
         <View className="px-4 py-6 bg-white">
           <View className="flex-row items-center">
             <Image
@@ -223,7 +199,7 @@ export default function AccountScreen() {
           </View>
         </View>
 
-        {/* Settings Section */}
+  
         <View className="mt-4">
           <Text className="px-4 py-2 text-sm font-medium text-gray-500">
             Account Settings
@@ -241,18 +217,7 @@ export default function AccountScreen() {
               <ChevronRight size={20} color="#9CA3AF" />
             </TouchableOpacity>
 
-            <TouchableOpacity 
-              className="flex-row items-center px-4 py-4 border-b border-gray-100"
-              onPress={handleChangePassword}
-            >
-              <View className="w-8 h-8 rounded-full bg-purple-50 items-center justify-center">
-                <Lock size={18} color="#8B5CF6" />
-              </View>
-              <Text className="flex-1 ml-3 text-base text-gray-900">Change Password</Text>
-              <ChevronRight size={20} color="#9CA3AF" />
-            </TouchableOpacity>
-
-            <TouchableOpacity 
+           <TouchableOpacity 
               className="flex-row items-center px-4 py-4 border-b border-gray-100"
               onPress={handleNotifications}
             >
@@ -265,7 +230,7 @@ export default function AccountScreen() {
           </View>
         </View>
 
-        {/* Subscription Section */}
+  
         <View className="mt-4">
           <Text className="px-4 py-2 text-sm font-medium text-gray-500">
             Subscription
@@ -290,7 +255,7 @@ export default function AccountScreen() {
           </View>
         </View>
 
-        {/* Activity Section */}
+  
         <View className="mt-4 mb-6">
           <Text className="px-4 py-2 text-sm font-medium text-gray-500">
             Activity

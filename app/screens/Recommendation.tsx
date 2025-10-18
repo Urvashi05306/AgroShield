@@ -2,7 +2,6 @@ import React, { useEffect, useState } from 'react';
 import { ActivityIndicator, Alert, Dimensions, Image, Modal, ScrollView, Text, TouchableOpacity, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-// Use your actual backend URL
 const BASE_URL = 'http://localhost:5000';
 
 interface SensorData {
@@ -43,7 +42,6 @@ export default function RecommendationScreen() {
   const [analyzing, setAnalyzing] = useState(false);
   const [plotModalVisible, setPlotModalVisible] = useState(false);
 
-  // Fetch initial sensor data and plots
   useEffect(() => {
     fetchSensorData();
     fetchAvailablePlots();
@@ -74,14 +72,11 @@ export default function RecommendationScreen() {
 
   const handlePlotSelection = async (plot: PlotData) => {
     try {
-      // Update selected plot
       setSelectedPlot(plot.id);
       setSelectedPlotName(plot.name);
       
-      // Fetch sensor data for the selected plot
       await fetchSensorData(plot.id);
       
-      // Clear previous recommendations
       setRecommendedCrops([]);
       
       setPlotModalVisible(false);
@@ -138,20 +133,17 @@ export default function RecommendationScreen() {
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: '#fff' }}>
-      {/* Header */}
       <View style={{ flexDirection: 'row', alignItems: 'center', padding: 16, backgroundColor: '#fff', borderBottomWidth: 1, borderBottomColor: '#E5E5E5', justifyContent: 'center' }}>
         <Text style={{ fontSize: 18, fontWeight: '600' }}>Crop Recommendation</Text>
       </View>
 
       <ScrollView style={{ flex: 1 }}>
-        {/* Current Plot Info */}
         <View style={{ marginVertical: 12, paddingHorizontal: 16 }}>
           <Text style={{ fontSize: 14, fontWeight: '500', marginBottom: 8, color: '#666' }}>
             Current Plot: {selectedPlotName}
           </Text>
         </View>
 
-        {/* Step 1: Sensor Readings */}
         <View style={{ marginVertical: 12, paddingHorizontal: 16 }}>
           <Text style={{ fontSize: 16, fontWeight: '600', marginBottom: 12, color: '#333' }}>
             Step 1: Confirm Sensor Readings
@@ -168,7 +160,6 @@ export default function RecommendationScreen() {
           ))}
         </View>
 
-        {/* Plot Selection */}
         <TouchableOpacity 
           style={{ marginTop: 12, backgroundColor: '#F1F1F1', padding: 10, borderRadius: 8, alignItems: 'center', width: 170, marginRight: 10, alignSelf: 'flex-end' }}
           onPress={() => setPlotModalVisible(true)}
@@ -176,7 +167,6 @@ export default function RecommendationScreen() {
           <Text style={{ fontSize: 14, fontWeight: '500', color: '#333', textAlign: 'center' }}>Select Different Plot</Text>
         </TouchableOpacity>
 
-        {/* Step 2: Analyze Button */}
         <View style={{ marginVertical: 12, paddingHorizontal: 16 }}>
           <Text style={{ fontSize: 16, fontWeight: '600', marginBottom: 12, color: '#333' }}>Step 2: Analyze Farm Data</Text>
           <TouchableOpacity 
@@ -192,12 +182,10 @@ export default function RecommendationScreen() {
           </TouchableOpacity>
         </View>
 
-        {/* Step 3: Recommended Crops */}
         <View style={{ marginVertical: 12, paddingHorizontal: 16, paddingBottom: 35 }}>
           <Text style={{ fontSize: 16, fontWeight: '600', marginBottom: 12, color: '#333' }}>Step 3: Recommended Crops</Text>
           {recommendedCrops.map((crop, index) => (
             <View key={crop.id} style={{ backgroundColor: '#fff', borderRadius: 12, marginBottom: 16, overflow: 'hidden', shadowColor: '#000', shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.1, shadowRadius: 3, elevation: 3 }}>
-              {/* Use uri for remote images */}
               <Image 
                 source={{ uri: crop.image }} 
                 style={{ width: '100%', height: 200, resizeMode: 'cover' }} 
@@ -226,7 +214,6 @@ export default function RecommendationScreen() {
         </View>
       </ScrollView>
 
-      {/* Plot Selection Modal */}
       <Modal
         animationType="slide"
         transparent={true}

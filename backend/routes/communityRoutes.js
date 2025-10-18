@@ -1,12 +1,9 @@
-// routes/communityRoutes.js
 const express = require("express");
 const router = express.Router();
 
-// GET /api/community/posts
 router.get("/community/posts", (req, res) => {
   const { search, page = 1, limit = 20 } = req.query;
   
-  // Mock data - replace with actual database data
   const communityPosts = [
     {
       id: '1',
@@ -73,7 +70,6 @@ router.get("/community/posts", (req, res) => {
     }
   ];
 
-  // Filter by search query if provided
   let filteredPosts = communityPosts;
   if (search) {
     filteredPosts = communityPosts.filter(post => 
@@ -81,7 +77,6 @@ router.get("/community/posts", (req, res) => {
     );
   }
 
-  // Pagination
   const startIndex = (page - 1) * limit;
   const endIndex = page * limit;
   const paginatedPosts = filteredPosts.slice(startIndex, endIndex);
@@ -98,7 +93,6 @@ router.get("/community/posts", (req, res) => {
   });
 });
 
-// GET /api/community/posts/:postId
 router.get("/community/posts/:postId", (req, res) => {
   const { postId } = req.params;
 

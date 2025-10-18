@@ -1,8 +1,6 @@
-// routes/schemesRoutes.js
 const express = require("express");
 const router = express.Router();
 
-// GET /api/schemes
 router.get("/schemes", (req, res) => {
   const { search } = req.query;
   
@@ -41,7 +39,6 @@ router.get("/schemes", (req, res) => {
     }
   ];
 
-  // Filter by search query if provided
   let filteredSchemes = schemes;
   if (search) {
     filteredSchemes = schemes.filter(scheme => 
@@ -55,7 +52,6 @@ router.get("/schemes", (req, res) => {
   });
 });
 
-// GET /api/schemes/:schemeId
 router.get("/schemes/:schemeId", (req, res) => {
   const { schemeId } = req.params;
 

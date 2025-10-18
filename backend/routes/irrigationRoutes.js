@@ -1,8 +1,6 @@
-// routes/irrigationRoutes.js
 const express = require("express");
 const router = express.Router();
 
-// GET /api/irrigation/schedule
 router.get("/irrigation/schedule", (req, res) => {
   const upcomingIrrigation = [
     {
@@ -31,7 +29,6 @@ router.get("/irrigation/schedule", (req, res) => {
   res.json({ upcomingIrrigation });
 });
 
-// GET /api/irrigation/moisture-levels
 router.get("/irrigation/moisture-levels", (req, res) => {
   const moistureLevels = [
     {

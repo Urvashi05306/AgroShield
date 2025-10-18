@@ -1,8 +1,6 @@
-// routes/learningRoutes.js
 const express = require("express");
 const router = express.Router();
 
-// GET /api/learning/featured
 router.get("/learning/featured", (req, res) => {
   const featuredVideos = [
     {
@@ -22,7 +20,6 @@ router.get("/learning/featured", (req, res) => {
   res.json({ featuredVideos });
 });
 
-// GET /api/learning/categories
 router.get("/learning/categories", (req, res) => {
   const categories = [
     {

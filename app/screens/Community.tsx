@@ -3,9 +3,9 @@ import React, { useEffect, useState } from 'react';
 import { ActivityIndicator, FlatList, Image, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-const BASE_URL = 'http://localhost:5000'; // Your backend URL
+const BASE_URL = 'http://localhost:5000'; 
 
-// Define TypeScript interfaces
+
 interface Author {
   id: string;
   name: string;
@@ -26,7 +26,7 @@ export default function Community() {
   const [searchQuery, setSearchQuery] = useState('');
   const [refreshing, setRefreshing] = useState(false);
 
-  // Fetch posts from API
+
   const fetchPosts = async (search = '') => {
     try {
       const url = `${BASE_URL}/api/community/posts${search ? `?search=${encodeURIComponent(search)}` : ''}`;
@@ -47,7 +47,7 @@ export default function Community() {
 
   const handleSearch = (text: string) => {
     setSearchQuery(text);
-    // Debounce search or implement search on submit
+
   };
 
   const handleRefresh = () => {
@@ -90,7 +90,7 @@ export default function Community() {
 
   return (
     <SafeAreaView className="flex-1 bg-white">
-      {/* Header */}
+
       <View className="px-4 py-3 flex-row items-center border-b border-gray-100">
         <View className="flex-1 items-center">
           <Text className="text-gray-800" style={{ fontSize: 18, fontWeight: '600' }}>
@@ -106,7 +106,7 @@ export default function Community() {
         </TouchableOpacity>
       </View>
 
-      {/* Search Bar */}
+
       <View className="px-4 py-3">
         <View className="flex-row items-center bg-gray-50 rounded-full px-4 py-2">
           <Search size={20} color="#64748b" />
@@ -122,7 +122,7 @@ export default function Community() {
         </View>
       </View>
 
-      {/* Posts List */}
+
       <FlatList
         data={posts}
         renderItem={renderPost}

@@ -6,7 +6,6 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 export default function Privacy() {
   return (
      <SafeAreaView className="flex-1 bg-white">
-      {/* Header */}
       <View className="px-4 py-3 flex-row justify-center items-center border-b border-gray-100">
              <Text 
                className="text-gray-800 text-center"
@@ -17,9 +16,7 @@ export default function Privacy() {
            </View>
 
       <ScrollView className="flex-1">
-        {/* Main Content */}
         <View className="p-4"  style={{ paddingBottom: 70 }} >
-          {/* Introduction */}
           <View className="mb-6">
             <Text className="text-xl font-semibold text-[#2C3E50] mb-2">
               Our Commitment to Your Privacy
@@ -29,7 +26,6 @@ export default function Privacy() {
             </Text>
           </View>
 
-          {/* Data Collection Section */}
           <View className="mb-6">
             <View className="flex-row items-center mb-2">
               <Database size={20} color="#3498DB" />
@@ -42,7 +38,6 @@ export default function Privacy() {
             </Text>
           </View>
 
-          {/* Data Usage Section */}
           <View className="mb-6">
             <View className="flex-row items-center mb-2">
               <UserCog size={20} color="#3498DB" />
@@ -55,7 +50,6 @@ export default function Privacy() {
             </Text>
           </View>
 
-          {/* Data Sharing Section */}
           <View className="mb-6">
             <View className="flex-row items-center mb-2">
               <Share2 size={20} color="#3498DB" />
@@ -68,7 +62,6 @@ export default function Privacy() {
             </Text>
           </View>
 
-          {/* Data Security Section */}
           <View className="mb-6">
             <View className="flex-row items-center mb-2">
               <Lock size={20} color="#3498DB" />
@@ -81,7 +74,6 @@ export default function Privacy() {
             </Text>
           </View>
 
-          {/* Your Rights Section */}
           <View className="mb-6">
             <View className="flex-row items-center mb-2">
               <Shield size={20} color="#3498DB" />
@@ -94,7 +86,6 @@ export default function Privacy() {
             </Text>
           </View>
 
-          {/* Contact Section */}
           <View className="mb-6">
             <Text className="text-lg font-semibold text-[#2C3E50] mb-2">
               Contact Us

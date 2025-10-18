@@ -1,8 +1,6 @@
-// routes/botRoutes.js
 const express = require("express");
 const router = express.Router();
 
-// Dummy bot responses data
 const botResponses = {
   "what crop should i plant now": "Based on current season and soil conditions, I recommend Sorghum or Pearl Millet. Both are drought-resistant and suitable for your region.",
   "my soil moisture is low, what should i do": "For low soil moisture, consider drip irrigation and mulching. You can also plant drought-resistant crops like Cowpeas or Pearl Millet.",
@@ -10,7 +8,6 @@ const botResponses = {
   "default": "I'm FarmBot, your agricultural assistant. I can help with crop recommendations, pest control advice, irrigation scheduling, and finding nearby resources. How can I assist you today?"
 };
 
-// GET /api/bot/suggestions - Get suggested questions
 router.get("/bot/suggestions", (req, res) => {
   const suggestions = [
     "What crop should I plant now?",
@@ -26,7 +23,6 @@ router.get("/bot/suggestions", (req, res) => {
   });
 });
 
-// POST /api/bot/message - Send message to bot and get response
 router.post("/bot/message", (req, res) => {
   try {
     const { message } = req.body;
@@ -35,11 +31,9 @@ router.post("/bot/message", (req, res) => {
       return res.status(400).json({ error: "Message is required" });
     }
 
-    // Simple keyword matching for demo
     const userMessage = message.toLowerCase().trim();
     let botResponse = botResponses.default;
 
-    // Check for matching keywords
     if (userMessage.includes("crop") && userMessage.includes("plant")) {
       botResponse = botResponses["what crop should i plant now"];
     } else if (userMessage.includes("soil") && userMessage.includes("moisture")) {
@@ -50,7 +44,6 @@ router.post("/bot/message", (req, res) => {
       botResponse = "Hello! I'm FarmBot, your agricultural assistant. How can I help you with your farming needs today?";
     }
 
-    // Simulate API delay
     setTimeout(() => {
       res.json({
         success: true,

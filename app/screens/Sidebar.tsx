@@ -62,7 +62,7 @@ export default function SidebarScreen({ onClose }: SidebarScreenProps) {
           backgroundColor: isActive ? '#22c55e' : 'transparent',
         }}
         onPress={() => {
-          if (item.screen) router.push(item.screen); // ✅ navigate to screen
+          if (item.screen) router.push(item.screen); 
           if (onClose) onClose();
         }}
       >

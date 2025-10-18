@@ -1,9 +1,8 @@
-// MarketplaceScreen.tsx
 import { ChevronDown, Search } from 'lucide-react-native';
 import React, { useEffect, useState } from 'react';
 import {
-  ActivityIndicator, Dimensions, Image, ScrollView,
-  Text, TextInput, TouchableOpacity, TouchableWithoutFeedback, View,
+    ActivityIndicator, Dimensions, Image, ScrollView,
+    Text, TextInput, TouchableOpacity, TouchableWithoutFeedback, View,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -21,7 +20,6 @@ export default function MarketplaceScreen() {
   const [searchResults, setSearchResults] = useState<ProduceItem[]>([]);
   const [loading, setLoading] = useState(true);
 
-  // Fetch marketplace & filters
   useEffect(() => {
     const fetchData = async () => {
       try {
@@ -40,7 +38,6 @@ export default function MarketplaceScreen() {
     fetchData();
   }, []);
 
-  // Live search
   useEffect(() => {
     if(!searchQuery.trim()){ setSearchResults([]); return; }
     const timeout = setTimeout(async () => {
@@ -90,7 +87,6 @@ export default function MarketplaceScreen() {
               <Text style={{fontSize:20, fontWeight:'600', color:'#1F2937', marginBottom:16}}>Marketplace</Text>
             </View>
 
-            {/* Search */}
             <View style={{flexDirection:'row', alignItems:'center', backgroundColor:'#F3F4F6', borderRadius:25, paddingHorizontal:16, paddingVertical:8, marginBottom:16}}>
               <Search size={20} color="#6B7280"/>
               <TextInput
@@ -100,7 +96,6 @@ export default function MarketplaceScreen() {
               />
             </View>
 
-            {/* Filters */}
             <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{flexDirection:'row', marginBottom:16}}>
               <FilterButton label="Category" options={filters.categories}/>
               <FilterButton label="Location" options={filters.locations}/>
@@ -124,7 +119,6 @@ export default function MarketplaceScreen() {
               </View>
             ) : (
               <>
-                {/* Featured */}
                 <View style={{paddingHorizontal:16, paddingVertical:16}}>
                   <Text style={{fontSize:18, fontWeight:'600', color:'#1F2937', marginBottom:16}}>Featured Produce</Text>
                   <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{maxHeight:192}}>
@@ -140,7 +134,6 @@ export default function MarketplaceScreen() {
                   </ScrollView>
                 </View>
 
-                {/* Nearby */}
                 <View style={{paddingHorizontal:16, paddingBottom:35}}>
                   <Text style={{fontSize:18, fontWeight:'600', color:'#1F2937', marginBottom:16}}>Nearby Listings</Text>
                   {nearbyListings.map(item=>(

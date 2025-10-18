@@ -1,15 +1,15 @@
-import * as ImagePicker from 'expo-image-picker'; // You'll need to install expo-image-picker
+import * as ImagePicker from 'expo-image-picker';
 import { Camera, Upload } from 'lucide-react-native';
 import React, { useState } from 'react';
 import {
-    ActivityIndicator,
-    Alert,
-    Image,
-    Platform,
-    ScrollView,
-    Text,
-    TouchableOpacity,
-    View
+  ActivityIndicator,
+  Alert,
+  Image,
+  Platform,
+  ScrollView,
+  Text,
+  TouchableOpacity,
+  View
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -31,7 +31,7 @@ export default function Helper() {
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
   const [analysisResult, setAnalysisResult] = useState<PestAnalysisResult | null>(null);
 
-  // Request camera permissions
+  
   const requestCameraPermission = async () => {
     if (Platform.OS !== 'web') {
       const { status } = await ImagePicker.requestCameraPermissionsAsync();
@@ -43,7 +43,7 @@ export default function Helper() {
     return true;
   };
 
-  // Request gallery permissions
+  
   const requestGalleryPermission = async () => {
     if (Platform.OS !== 'web') {
       const { status } = await ImagePicker.requestMediaLibraryPermissionsAsync();
@@ -55,7 +55,7 @@ export default function Helper() {
     return true;
   };
 
-  // Take photo with camera
+
   const handleTakePhoto = async () => {
     try {
       const hasPermission = await requestCameraPermission();
@@ -78,7 +78,7 @@ export default function Helper() {
     }
   };
 
-  // Upload photo from gallery
+  
   const handleUploadPhoto = async () => {
     try {
       const hasPermission = await requestGalleryPermission();
@@ -101,13 +101,13 @@ export default function Helper() {
     }
   };
 
-  // Analyze image with backend API
+ 
   const analyzeImage = async (imageUri: string) => {
     try {
       setLoading(true);
       setAnalysisResult(null);
 
-      // Create form data for file upload
+      
       const formData = new FormData();
       formData.append('image', {
         uri: imageUri,
@@ -142,7 +142,7 @@ export default function Helper() {
     }
   };
 
-  // Get treatment recommendations
+
   const getTreatmentRecommendations = async (diseaseId: string) => {
     try {
       const response = await fetch(`${BASE_URL}/api/pest/treatment/${diseaseId}`);
@@ -158,7 +158,7 @@ export default function Helper() {
     }
   };
 
-  // Get similar cases
+  
   const getSimilarCases = async (diseaseName: string) => {
     try {
       const response = await fetch(`${BASE_URL}/api/pest/similar-cases`, {
@@ -177,7 +177,7 @@ export default function Helper() {
     }
   };
 
-  // Reset analysis
+  
   const resetAnalysis = () => {
     setSelectedImage(null);
     setAnalysisResult(null);
@@ -185,7 +185,7 @@ export default function Helper() {
 
   return (
     <SafeAreaView className="flex-1 bg-white">
-      {/* Header */}
+     
       <View className="px-4 py-3 flex-row justify-center items-center border-b border-gray-100">
         <Text 
           className="text-gray-800 text-center"
@@ -195,14 +195,14 @@ export default function Helper() {
         </Text>
       </View>
 
-      {/* Main Content */}
+      
       <ScrollView style={{ flex: 1, paddingHorizontal: 16, paddingBottom: 55 }}>
       <View className="flex-1 px-4 pt-6">
         <Text className="text-gray-600 text-base mb-8 leading-relaxed">
           Capture or upload a photo of the affected leaf to identify potential issues and receive treatment recommendations.
         </Text>
 
-        {/* Selected Image Preview */}
+      
         {selectedImage && (
           <View className="mb-6">
             <Text className="text-gray-700 font-medium mb-2">Selected Image:</Text>
@@ -220,7 +220,7 @@ export default function Helper() {
           </View>
         )}
 
-        {/* Analysis Result */}
+      
         {analysisResult && (
           <View className="mb-6 p-4 bg-green-50 rounded-lg border border-green-200">
             <Text className="text-lg font-semibold text-green-800 mb-2">
@@ -238,7 +238,7 @@ export default function Helper() {
           </View>
         )}
 
-        {/* Loading Indicator */}
+      
         {loading && (
           <View className="mb-6 items-center">
             <ActivityIndicator size="large" color="#10B981" />
@@ -246,9 +246,9 @@ export default function Helper() {
           </View>
         )}
 
-        {/* Action Buttons */}
+        
         <View style={{ paddingBottom: 15 }}>
-          {/* Take Photo Button */}
+        
           <TouchableOpacity
             className="bg-green-500 rounded-xl flex-row items-center justify-center py-3 px-4 mb-4"
             onPress={handleTakePhoto}
@@ -261,7 +261,7 @@ export default function Helper() {
             </Text>
           </TouchableOpacity>
 
-          {/* Upload Photo Button */}
+          
           <TouchableOpacity
             className="bg-[#f1f5f9] rounded-xl flex-row items-center justify-center py-3 px-4"
             onPress={handleUploadPhoto}

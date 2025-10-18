@@ -1,12 +1,9 @@
-// routes/recommendationRoutes.js
 const express = require("express");
 const router = express.Router();
 
-// GET /api/sensor-data with plotId parameter
 router.get("/sensor-data", (req, res) => {
   const { plotId = "plot_1" } = req.query;
   
-  // Mock sensor data for different plots
   const plotSensorData = {
     plot_1: {
       plotId: "plot_1",
@@ -104,7 +101,6 @@ router.get("/sensor-data", (req, res) => {
   res.json(data);
 });
 
-// GET /api/plots - Get all available plots
 router.get("/plots", (req, res) => {
   res.json({
     plots: [
@@ -115,11 +111,9 @@ router.get("/plots", (req, res) => {
   });
 });
 
-// POST /api/analyze-farm - Analyze farm data for specific plot
 router.post("/analyze-farm", (req, res) => {
   const { plotId, season, preferences } = req.body;
   
-  // Different recommendations based on plot
   const plotRecommendations = {
     plot_1: [
       {
@@ -197,7 +191,6 @@ router.post("/analyze-farm", (req, res) => {
   });
 });
 
-// GET /api/crop-details/:cropId
 router.get("/crop-details/:cropId", (req, res) => {
   const { cropId } = req.params;
   

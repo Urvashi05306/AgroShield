@@ -1,4 +1,3 @@
-// data/marketplace.js
 const featuredProduce = [
   { id: '1', name: 'Tomatoes', description: 'Freshly harvested', image: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=900&auto=format&fit=crop&q=60' },
   { id: '2', name: 'Mangoes', description: 'Sweet and Juicy', image: 'https://images.unsplash.com/photo-1610832958506-aa56368176cf?w=900&auto=format&fit=crop&q=60' },

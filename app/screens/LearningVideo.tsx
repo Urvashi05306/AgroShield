@@ -74,7 +74,6 @@ export default function LearningVideoScreen() {
 
   return (
     <View className="flex-1 bg-white">
-      {/* Header */}
       <View className="px-4 pt-12 pb-4 bg-white">
         <View className="px-4 py-3 flex-row justify-center items-center border-b border-gray-100">
           <Text className="text-gray-800 text-center" style={{ fontSize: 18, fontWeight: '600' }}>
@@ -82,7 +81,6 @@ export default function LearningVideoScreen() {
           </Text>
         </View>
         
-        {/* Search Bar */}
         <View className="mt-4 flex-row items-center bg-gray-50 rounded-xl px-4 py-2">
           <Search size={20} color="#6B7280" />
           <TextInput
@@ -96,7 +94,6 @@ export default function LearningVideoScreen() {
       </View>
 
       <ScrollView className="flex-1">
-        {/* Featured Section */}
         <View className="px-4 py-4">
           <Text className="text-lg font-semibold text-gray-900 mb-3">Featured</Text>
           <ScrollView 
@@ -126,7 +123,6 @@ export default function LearningVideoScreen() {
           </ScrollView>
         </View>
 
-        {/* Categories Section */}
         <View className="px-4 py-4">
           <Text className="text-lg font-semibold text-gray-900 mb-3">Categories</Text>
           <View className="flex-row flex-wrap gap-4">

@@ -1,8 +1,6 @@
-// routes/accountRoutes.js
 const express = require("express");
 const router = express.Router();
 
-// GET /api/account/profile
 router.get("/account/profile", (req, res) => {
   const userProfile = {
     id: 1,
@@ -18,7 +16,6 @@ router.get("/account/profile", (req, res) => {
   res.json({ userProfile });
 });
 
-// GET /api/account/subscription
 router.get("/account/subscription", (req, res) => {
   const subscription = {
     plan: "Premium",
@@ -36,7 +33,6 @@ router.get("/account/subscription", (req, res) => {
   res.json({ subscription });
 });
 
-// GET /api/account/recommendation-history
 router.get("/account/recommendation-history", (req, res) => {
   const recommendations = [
     {
@@ -65,11 +61,10 @@ router.get("/account/recommendation-history", (req, res) => {
   res.json({ recommendations });
 });
 
-// POST /api/account/update-profile
+
 router.post("/account/update-profile", (req, res) => {
   const { name, email, phone, location } = req.body;
   
-  // Simulate update
   const updatedProfile = {
     id: 1,
     name: name || "Ramesh Kumar",
@@ -86,24 +81,6 @@ router.post("/account/update-profile", (req, res) => {
   });
 });
 
-// POST /api/account/change-password
-router.post("/account/change-password", (req, res) => {
-  const { currentPassword, newPassword } = req.body;
-  
-  if (currentPassword === "wrongpassword") {
-    return res.status(400).json({
-      success: false,
-      error: "Current password is incorrect"
-    });
-  }
-
-  res.json({
-    success: true,
-    message: "Password changed successfully"
-  });
-});
-
-// GET /api/account/notification-settings
 router.get("/account/notification-settings", (req, res) => {
   const settings = {
     emailNotifications: true,

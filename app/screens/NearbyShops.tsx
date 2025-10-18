@@ -26,7 +26,12 @@ interface Shop {
   distance: number;
   phone: string;
   image: string;
+  products?: string[];
+  hours?: string;
+  description?: string;
 }
+
+const API_BASE_URL = 'http://localhost:5000/api';
 
 export default function NearbyShops() {
   const [searchQuery, setSearchQuery] = useState('');
@@ -34,8 +39,9 @@ export default function NearbyShops() {
   const [shops, setShops] = useState<Shop[]>([]);
   const [filteredShops, setFilteredShops] = useState<Shop[]>([]);
   const [loading, setLoading] = useState(true);
+  const [apiLoading, setApiLoading] = useState(false);
   const [userLocation, setUserLocation] = useState({
-    latitude: 28.6139, // Default to Delhi
+    latitude: 28.6139, 
     longitude: 77.2090,
     latitudeDelta: 0.0922,
     longitudeDelta: 0.0421,
@@ -53,7 +59,70 @@ export default function NearbyShops() {
     'Pesticides'
   ];
 
-  // Get user's current location
+ const fetchNearbyShopsFromAPI = async (latitude: number, longitude: number, category: string = 'All') => {
+  try {
+    setApiLoading(true);
+    
+    const params = new URLSearchParams({
+      latitude: latitude.toString(),
+      longitude: longitude.toString(),
+      radius: '20',
+      ...(category !== 'All' && { category })
+    });
+
+    const response = await fetch(`${API_BASE_URL}/nearby?${params}`);
+    
+    if (!response.ok) {
+      throw new Error(`HTTP error! status: ${response.status}`);
+    }
+
+    const data = await response.json();
+    
+    if (data.success) {
+      return data.data;
+    } else {
+      throw new Error(data.error || 'Failed to fetch shops');
+    }
+  } catch (error) {
+    console.error('Error fetching shops from API:', error);
+    throw error;
+  } finally {
+    setApiLoading(false);
+  }
+};
+
+const searchShopsFromAPI = async (query: string, category: string = 'All') => {
+  try {
+    setApiLoading(true);
+    
+    const params = new URLSearchParams({
+      q: query,
+      ...(category !== 'All' && { category }),
+      latitude: userLocation.latitude.toString(),
+      longitude: userLocation.longitude.toString()
+    });
+
+    const response = await fetch(`${API_BASE_URL}/search?${params}`);
+    
+    if (!response.ok) {
+      throw new Error(`HTTP error! status: ${response.status}`);
+    }
+
+    const data = await response.json();
+    
+    if (data.success) {
+      return data.data;
+    } else {
+      throw new Error(data.error || 'Failed to search shops');
+    }
+  } catch (error) {
+    console.error('Error searching shops from API:', error);
+    throw error;
+  } finally {
+    setApiLoading(false);
+  }
+};
+
   const getUserLocation = async () => {
     try {
       let { status } = await Location.requestForegroundPermissionsAsync();
@@ -72,86 +141,21 @@ export default function NearbyShops() {
         longitudeDelta: 0.0421,
       });
 
-      // Fetch nearby shops based on location
-      fetchNearbyShops(latitude, longitude);
+      await fetchNearbyShops(latitude, longitude);
     } catch (error) {
       console.error('Error getting location:', error);
-      // Use default location and fetch shops
-      fetchNearbyShops(userLocation.latitude, userLocation.longitude);
+      await fetchNearbyShops(userLocation.latitude, userLocation.longitude);
     }
   };
 
-  // Fetch nearby shops from API
   const fetchNearbyShops = async (lat: number, lng: number) => {
     try {
       setLoading(true);
       
-      // Mock API call - replace with your actual endpoint
-      const mockShops: Shop[] = [
-        {
-          id: '1',
-          name: 'Green Field Agri Supplies',
-          type: 'Agricultural Supply',
-          latitude: lat + 0.01,
-          longitude: lng + 0.01,
-          address: '123 Farm Road, Agricultural Zone',
-          rating: 4.5,
-          distance: 1.2,
-          phone: '+91 9876543210',
-          image: 'https://images.unsplash.com/photo-1589923188651-268a35c0f5b6?w=400'
-        },
-        {
-          id: '2',
-          name: 'Crop Care Fertilizers',
-          type: 'Fertilizer',
-          latitude: lat - 0.008,
-          longitude: lng + 0.015,
-          address: '456 Crop Street, Fertilizer Market',
-          rating: 4.2,
-          distance: 2.1,
-          phone: '+91 9876543211',
-          image: 'https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=400'
-        },
-        {
-          id: '3',
-          name: 'Farm Equipment Hub',
-          type: 'Equipment',
-          latitude: lat + 0.012,
-          longitude: lng - 0.005,
-          address: '789 Tool Avenue, Equipment Center',
-          rating: 4.7,
-          distance: 1.8,
-          phone: '+91 9876543212',
-          image: 'https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=400'
-        },
-        {
-          id: '4',
-          name: 'Seed Master',
-          type: 'Seeds',
-          latitude: lat - 0.005,
-          longitude: lng - 0.012,
-          address: '321 Seed Plaza, Seed Market',
-          rating: 4.3,
-          distance: 2.5,
-          phone: '+91 9876543213',
-          image: 'https://images.unsplash.com/photo-1595341888016-a392ef81b7de?w=400'
-        },
-        {
-          id: '5',
-          name: 'Pest Control Solutions',
-          type: 'Pesticides',
-          latitude: lat + 0.015,
-          longitude: lng + 0.008,
-          address: '654 Protection Road, Pest Control Area',
-          rating: 4.6,
-          distance: 1.5,
-          phone: '+91 9876543214',
-          image: 'https://images.unsplash.com/photo-1589923188651-268a35c0f5b6?w=400'
-        }
-      ];
-
-      setShops(mockShops);
-      setFilteredShops(mockShops);
+      const shopsData = await fetchNearbyShopsFromAPI(lat, lng);
+      
+      setShops(shopsData);
+      setFilteredShops(shopsData);
     } catch (error) {
       console.error('Error fetching shops:', error);
       Alert.alert('Error', 'Failed to load nearby shops');
@@ -160,50 +164,59 @@ export default function NearbyShops() {
     }
   };
 
-  // Search and filter shops
-  const handleSearch = (query: string) => {
+  const handleSearch = async (query: string) => {
     setSearchQuery(query);
     
-    let filtered = shops;
-    
-    // Filter by search query
-    if (query) {
-      filtered = filtered.filter(shop => 
-        shop.name.toLowerCase().includes(query.toLowerCase()) ||
-        shop.type.toLowerCase().includes(query.toLowerCase()) ||
-        shop.address.toLowerCase().includes(query.toLowerCase())
-      );
+    if (query.trim() === '') {
+      let filtered = shops;
+      if (selectedCategory !== 'All') {
+        filtered = filtered.filter(shop => shop.type === selectedCategory);
+      }
+      setFilteredShops(filtered);
+      return;
     }
-    
-    // Filter by category
-    if (selectedCategory !== 'All') {
-      filtered = filtered.filter(shop => shop.type === selectedCategory);
-    }
-    
-    setFilteredShops(filtered);
-  };
 
-  // Filter by category
-  const handleCategorySelect = (category: string) => {
-    setSelectedCategory(category);
-    
-    let filtered = shops;
-    
-    if (category !== 'All') {
-      filtered = filtered.filter(shop => shop.type === category);
+    try {
+      const searchResults = await searchShopsFromAPI(query, selectedCategory);
+      setFilteredShops(searchResults);
+    } catch (error) {
+      console.error('Search error:', error);
+      Alert.alert('Error', 'Failed to search shops');
     }
-    
-    if (searchQuery) {
-      filtered = filtered.filter(shop => 
-        shop.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        shop.address.toLowerCase().includes(searchQuery.toLowerCase())
-      );
-    }
-    
-    setFilteredShops(filtered);
   };
+const handleCategorySelect = async (category: string) => {
+  setSelectedCategory(category);
 
-  // Focus map on shop
+  try {
+    setApiLoading(true);
+
+    let shopsData;
+
+    if (category === 'All') {
+      shopsData = await fetchNearbyShopsFromAPI(
+        userLocation.latitude,
+        userLocation.longitude
+      );
+    } else if (searchQuery.trim() === '') {
+      shopsData = await fetchNearbyShopsFromAPI(
+        userLocation.latitude,
+        userLocation.longitude,
+        category
+      );
+    } else {
+      shopsData = await searchShopsFromAPI(searchQuery, category);
+    }
+
+    setFilteredShops(shopsData);
+  } catch (error) {
+    console.error('Category filter error:', error);
+    Alert.alert('Error', 'Failed to filter shops');
+  } finally {
+    setApiLoading(false);
+  }
+};
+
+
   const focusOnShop = (shop: Shop) => {
     mapRef.current?.animateToRegion({
       latitude: shop.latitude,
@@ -216,7 +229,6 @@ export default function NearbyShops() {
     setModalVisible(true);
   };
 
-  // Navigate to shop
   const navigateToShop = (shop: Shop) => {
     const url = `https://www.google.com/maps/dir/?api=1&destination=${shop.latitude},${shop.longitude}`;
     Alert.alert(
@@ -229,7 +241,6 @@ export default function NearbyShops() {
     );
   };
 
-  // Call shop
   const callShop = (phone: string) => {
     const url = `tel:${phone}`;
     Linking.openURL(url);
@@ -250,7 +261,6 @@ export default function NearbyShops() {
 
   return (
     <View className="flex-1 bg-white">
-      {/* Header */}
       <View className="bg-white pt-12 px-4 pb-4 border-b border-gray-100">
         <View className="px-4 py-3 flex-row justify-center items-center">
           <Text className="text-gray-800 text-center" style={{ fontSize: 18, fontWeight: '600' }}>
@@ -258,7 +268,6 @@ export default function NearbyShops() {
           </Text>
         </View>
 
-        {/* Search Bar */}
         <View className="flex-row items-center bg-[#ECF0F1] rounded-xl px-4 py-2">
           <Search size={20} color="#7F8C8D" />
           <TextInput
@@ -268,10 +277,12 @@ export default function NearbyShops() {
             value={searchQuery}
             onChangeText={handleSearch}
           />
+          {apiLoading && (
+            <ActivityIndicator size="small" color="#3498DB" />
+          )}
         </View>
       </View>
 
-      {/* Categories */}
       <ScrollView 
         horizontal 
         showsHorizontalScrollIndicator={false}
@@ -302,7 +313,6 @@ export default function NearbyShops() {
         </View>
       </ScrollView>
 
-      {/* Map View */}
       <View className="flex-1">
         <MapView
           ref={mapRef}
@@ -312,7 +322,6 @@ export default function NearbyShops() {
           showsUserLocation={true}
           showsMyLocationButton={true}
         >
-          {/* User Location */}
           <Marker
             coordinate={{
               latitude: userLocation.latitude,
@@ -322,7 +331,6 @@ export default function NearbyShops() {
             pinColor="#3498DB"
           />
 
-          {/* Shop Markers */}
           {filteredShops.map((shop) => (
             <Marker
               key={shop.id}
@@ -347,9 +355,6 @@ export default function NearbyShops() {
         </MapView>
       </View>
 
-      {/* REMOVED: Results Count - This section has been removed */}
-
-      {/* Shop Details Modal */}
       <Modal
         animationType="slide"
         transparent={true}
@@ -395,6 +400,21 @@ export default function NearbyShops() {
                 <Text className="text-gray-600 mb-4">
                   📞 {selectedShop.phone}
                 </Text>
+
+                {selectedShop.products && (
+                  <View className="mb-4">
+                    <Text className="font-medium text-[#2C3E50] mb-2">
+                      Products Available:
+                    </Text>
+                    <View className="flex-row flex-wrap">
+                      {selectedShop.products.map((product, index) => (
+                        <View key={index} className="bg-[#ECF0F1] rounded-full px-3 py-1 mr-2 mb-2">
+                          <Text className="text-sm text-[#2C3E50]">{product}</Text>
+                        </View>
+                      ))}
+                    </View>
+                  </View>
+                )}
 
                 <View className="flex-row space-x-3">
                   <TouchableOpacity 

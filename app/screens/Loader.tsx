@@ -19,7 +19,7 @@ const Loader: React.FC = () => {
     ).start();
 
     const timer = setTimeout(() => {
-      router.replace("/screens/Login"); // correct route
+      router.replace("/screens/Login"); 
     }, 3000);
 
     return () => clearTimeout(timer);
